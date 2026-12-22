@@ -986,7 +986,7 @@ const cats=[
 /* микромомент на носу: в саду в спокойную минуту по сезону падает лепесток/
    ромашка/листик/снежинка и садится Насте на нос, коты смотрят вверх */
 const NOSE_ITEM={spring:"petal",summer:"daisy",autumn:"leaf",winter:"snowflake"};
-const NOSE={phase:null,item:null,t:0,idleT:0,nextIn:55+Math.random()*40,el:null};
+const NOSE={phase:null,item:null,t:0,idleT:0,nextIn:35+Math.random()*25,el:null}; /* первый раз через 35-60 c сада */
 function noseSpriteKey(){
  if(NOSE.phase!=="on"||!NOSE.item)return null;
  const pose=(nastya.pose||"nastya_front").replace("nastya_","");
@@ -1460,7 +1460,7 @@ function cancelActs(){actToken++;actQueue.splice(0).forEach(q=>q.resolve(false))
 function switchScene(scene){
  if(S.scene===scene)return;
  cancelActs();
- if(NOSE.phase){noseCleanupEl();NOSE.phase=null;NOSE.item=null;NOSE.t=0;NOSE.idleT=0;NOSE.nextIn=180+Math.random()*120;}
+ if(NOSE.phase){noseCleanupEl();NOSE.phase=null;NOSE.item=null;NOSE.t=0;NOSE.idleT=0;NOSE.nextIn=120+Math.random()*120;}
  S.scene=scene;sfx("pop");
  cats.forEach(c=>{const h=CAT_HOME[scene][c.id];c.x=h[0];c.y=h[1];
   if(c.bowlFull&&(c.state==="toBowl"||c.state==="eating")){
@@ -2422,17 +2422,17 @@ function renderLiveBg(){
 }
 /* ---------- микромомент на носу ---------- */
 function noseCalm(){
- if(!S||S.scene!=="garden"||tutActive()||isNight())return false;
+ /* Момент не должен зависеть от гостей, погоды и времени дня: в обычной
+    игре заказы почти всегда ждут, и прежнее условие глушило триггер.
+    Блокируют только обучение и занятость самой Насти. */
+ if(!S||S.scene!=="garden"||tutActive())return false;
  if(nastya.busy||nastya.walking||actQueue.length)return false;
  if((nastya.pose||"nastya_front")!=="nastya_front")return false;
- if(weather.phase==="rain"&&season()!=="winter")return false;
- const orderWaiting=tableSets().some(set=>set.tables.some(tb=>
-  tb.visitor&&tb.visitor.state==="order"));
- return !orderWaiting;}
+ return true;}
 function noseCleanupEl(){if(NOSE.el){NOSE.el.remove();NOSE.el=null;}}
 function noseEnd(){
  noseCleanupEl();NOSE.phase=null;NOSE.item=null;NOSE.t=0;NOSE.idleT=0;
- NOSE.nextIn=180+Math.random()*120; /* дальше примерно раз в 3-5 минут */
+ NOSE.nextIn=120+Math.random()*120; /* дальше раз в 2-4 минуты */
  if(S)render();}
 function startNoseMoment(item){
  if(NOSE.phase||!S)return false;
@@ -2470,9 +2470,13 @@ function noseTick(dt){
   NOSE.t+=dt;
   if(NOSE.t>=3.0){noseEnd();return true;}
   return false;}
+ /* Таймер идёт, пока Настя в саду и не обучение, даже если она кликает
+    грядки или гости ждут заказ: обычные действия его не сбрасывают.
+    Сам момент стартует, как только Настя свободна пару секунд. */
+ if(S.scene==="garden"&&!tutActive())NOSE.nextIn-=dt;
  if(noseCalm()){
-  NOSE.idleT+=dt;NOSE.nextIn-=dt;
-  if(NOSE.idleT>=3&&NOSE.nextIn<=0)return startNoseMoment();
+  NOSE.idleT+=dt;
+  if(NOSE.idleT>=2&&NOSE.nextIn<=0)return startNoseMoment();
  }else NOSE.idleT=0;
  return false;}
 /* ---------- main loop (only active time) ---------- */
@@ -2628,6 +2632,9 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:47,title:"Лепесток правда падает",
+  added:[],
+  fixed:["Микромомент в саду теперь правда случается: первый лепесток примерно через минуту в саду, дальше раз в несколько минут"]},
  {version:46,title:"Лепесток на носу",
   added:["В саду в спокойную минуту Насте на нос по сезону садится лепесток, ромашка, осенний листик или снежинка, а Хьюстон и Моцарт смотрят вверх"],
   fixed:[]},
