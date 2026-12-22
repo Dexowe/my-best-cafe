@@ -53,6 +53,40 @@ html,body{height:100%;overflow:hidden;background:#2b1d16;font-family:"Segoe UI",
 .clog li:before{content:"♥";position:absolute;left:0;color:#f2a7bb;font-size:11px;top:2px}
 .clog ul.fix li:before{content:"✓";color:#58b368;font-weight:900}
 @media (max-height:430px){#btn-whatsnew{top:9px;right:9px;padding:6px 11px;font-size:13px}#btn-whatsnew img{width:17px;height:17px}}
+/* Окошко обновления: розовое, по центру, меню перекрыто, скипнуть нельзя.
+   Старая плашка приложения больше не нужна, окошко показывает сама игра. */
+#mbc-update-bar{display:none!important}
+#mbc-upd{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;
+ background:rgba(43,25,35,.45);backdrop-filter:blur(7px) brightness(.8);-webkit-backdrop-filter:blur(7px) brightness(.8)}
+#mbc-upd.on{display:flex}
+#mbc-upd .upd-card{position:relative;width:min(880px,64vw);text-align:center;
+ background:linear-gradient(180deg,#fff3f8,#ffdfeC);border:3px solid #e75480;border-radius:30px;
+ box-shadow:0 18px 50px rgba(60,10,30,.5),inset 0 0 0 2px #fff,inset 0 0 0 4px rgba(231,84,128,.35);
+ padding:34px 52px 26px;animation:updpop .35s ease}
+@keyframes updpop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+#mbc-upd h2{font-family:Georgia,serif;font-size:clamp(30px,6vh,46px);color:#8c2447;letter-spacing:.5px}
+#mbc-upd .upd-ver{font-size:clamp(18px,3.4vh,25px);font-weight:800;color:#c94f78;margin-top:6px}
+#mbc-upd .upd-warm{font-size:clamp(15px,2.7vh,20px);color:#6b4a56;margin:16px 0 24px}
+#mbc-upd .upd-warm span{color:#8c2447}
+#mbc-upd-btn{position:relative;overflow:hidden;width:min(540px,82%);height:clamp(52px,9vh,68px);
+ border:2px solid #fff;border-radius:999px;background:#e75480;cursor:pointer;
+ box-shadow:0 8px 22px rgba(180,40,90,.45);font-family:inherit}
+#mbc-upd-btn:active{transform:scale(.98)}
+#mbc-upd-btn:disabled{cursor:default}
+#mbc-upd-btn:disabled:active{transform:none}
+#mbc-upd .upd-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#f4a9c0;transition:width .3s ease}
+#mbc-upd .upd-btntext{position:relative;z-index:1;color:#fff;font-size:clamp(19px,3.6vh,26px);font-weight:800;letter-spacing:.3px}
+#mbc-upd .upd-note{font-size:clamp(13px,2.3vh,16px);color:#8a6a72;margin-top:18px}
+#mbc-upd .upd-daisy{position:absolute;width:52px;height:52px;overflow:hidden;pointer-events:none}
+#mbc-upd .upd-daisy img{width:76px;display:block;transform:translate(-12px,-4px)}
+#mbc-upd .upd-daisy.tl{top:14px;left:16px}#mbc-upd .upd-daisy.tr{top:14px;right:16px}
+#mbc-upd .upd-daisy.bl{bottom:14px;left:16px}#mbc-upd .upd-daisy.br{bottom:14px;right:16px}
+#mbc-upd .upd-heart{position:absolute;top:24px;color:#e75480;font-size:22px;pointer-events:none}
+#mbc-upd .upd-heart.l{left:76px}#mbc-upd .upd-heart.r{right:76px}
+@media (max-height:430px){#mbc-upd .upd-card{padding:20px 40px 16px}
+ #mbc-upd .upd-warm{margin:10px 0 16px}#mbc-upd .upd-note{margin-top:12px}
+ #mbc-upd .upd-daisy{width:40px;height:40px}#mbc-upd .upd-daisy img{width:58px}
+ #mbc-upd .upd-heart{top:16px;font-size:17px}#mbc-upd .upd-heart.l{left:62px}#mbc-upd .upd-heart.r{right:62px}}
 /* ---------- GAME ---------- */
 #scene{position:absolute;inset:0;background-size:cover;background-position:center;transition:filter 2s}
 #scenebg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(16px) brightness(.82);transform:scale(1.12)}
@@ -336,6 +370,18 @@ textarea.savebox{width:100%;height:74px;border:2px solid #f0ddc4;border-radius:1
       <button class="mbtn" id="btn-new">Начать новую игру</button>
       <button class="mbtn" id="btn-settings">Настройки</button>
       <button class="mbtn love" id="btn-love">Люблю тебя <span style="color:#e75480">♥</span></button>
+    </div>
+  </div>
+  <div id="mbc-upd" role="dialog" aria-modal="true" aria-label="Доступно обновление">
+    <div class="upd-card">
+      <span class="upd-daisy tl"><img alt=""></span><span class="upd-heart l">♥</span>
+      <span class="upd-heart r">♥</span><span class="upd-daisy tr"><img alt=""></span>
+      <span class="upd-daisy bl"><img alt=""></span><span class="upd-daisy br"><img alt=""></span>
+      <h2>Доступно обновление</h2>
+      <p class="upd-ver" id="mbc-upd-ver">Версия уже ждёт тебя</p>
+      <p class="upd-warm">Для твоего кафе приготовили кое-что новенькое <span>♥</span></p>
+      <button id="mbc-upd-btn"><span class="upd-fill" id="mbc-upd-fill"></span><span class="upd-btntext" id="mbc-upd-btntext">Скачать обновление</span></button>
+      <p class="upd-note" id="mbc-upd-note">Скачивание начнётся по кнопке</p>
     </div>
   </div>
   <div id="game" class="screen">
@@ -2510,6 +2556,10 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:45,title:"Красивое окошко обновления",
+  added:["Теперь при входе в главное меню обновление встречает красивым розовым окошком с ромашками: его нельзя пропустить, нажми «Скачать обновление» — и новая версия применится сразу",
+         "Что именно изменилось, по-прежнему написано в кнопке «Что нового»"],
+  fixed:[]},
  {version:44,title:"Автообновление по кнопке",
   added:["Теперь есть автообновление: если в главном меню появилась плашка «Доступно обновление», нажми «Скачать» — новая версия скачается и применится сразу, без нового APK",
          "Внизу главного меню видна текущая версия игры",
@@ -2559,6 +2609,84 @@ function whatsNewPanel(){
  openPanel(`<h2>Что нового</h2><p class="sub">Что добавили в кафе и какие проблемы исправили, от свежего к старому</p>
   ${items}<button class="closebtn" onclick="closePanel()">Закрыть</button>`);}
 
+/* ---------- Окошко обновления ----------
+   Приложение (MainActivity) внедряет подпись «тест · игра vNN» /
+   «стабильная · игра vNN» и скрытую плашку #mbc-update-bar с состоянием
+   available/downloading/apply, а скачивание делает мост MbcUpdate.
+   Игра читает канал и версию из подписи, проверяет version.json своего
+   канала и показывает розовое окошко в главном меню. Нет приложения,
+   нет сети или проверка не прошла — окошка нет, игра работает как обычно.
+   Списка изменений в окошке нет, детали только в «Что нового». */
+const UPD={channel:null,current:0,target:0,state:"none",progress:-1,failed:false,retries:0};
+function updParseNative(){
+ const ver=document.getElementById("mbc-version-label");
+ if(ver){const m=ver.textContent.match(/(тест|стабильная)[^0-9]*v(\d+)/);
+  if(m){UPD.channel=m[1]==="тест"?"test":"stable";UPD.current=+m[2];}}
+ const bar=document.getElementById("mbc-update-bar");
+ if(bar&&bar.dataset.state&&bar.dataset.state!=="none"){
+  const t=bar.textContent.match(/v(\d+)/);if(t)UPD.target=+t[1];
+  const p=bar.textContent.match(/(\d+)%/);UPD.progress=p?+p[1]:-1;
+  if(bar.dataset.state==="downloading")UPD.state="downloading";
+  else if(bar.dataset.state==="apply")UPD.state="apply";
+  else if(bar.dataset.state==="available"){
+   if(UPD.state==="downloading")UPD.failed=true;
+   UPD.state="available";}
+ }}
+async function updCheck(){
+ updParseNative();
+ if(!window.MbcUpdate)return;
+ if(!UPD.channel||!UPD.current){
+  if(UPD.retries++<12)setTimeout(updCheck,1000);
+  return;}
+ UPD.retries=0;
+ try{
+  const r=await fetch("https://dexowe.github.io/my-best-cafe/"+UPD.channel+
+   "/version.json?t="+Date.now(),{cache:"no-store"});
+  if(r.ok){const info=await r.json();
+   if(info&&info.version>UPD.current&&info.version>=UPD.target){
+    UPD.target=info.version;
+    if(UPD.state==="none")UPD.state="available";}}
+ }catch(e){/* нет сети — окошко не показываем, если приложение само не знает */}
+ updSync();
+}
+function updSync(){
+ updParseNative();
+ const ov=$("#mbc-upd");if(!ov)return;
+ const inMenu=$("#menu").classList.contains("on");
+ const show=!!window.MbcUpdate&&inMenu&&UPD.state!=="none"&&UPD.target>UPD.current;
+ ov.classList.toggle("on",show);
+ if(!show)return;
+ $("#mbc-upd-ver").textContent="Версия "+UPD.target+" уже ждёт тебя";
+ const btn=$("#mbc-upd-btn"),fill=$("#mbc-upd-fill"),
+       txt=$("#mbc-upd-btntext"),note=$("#mbc-upd-note");
+ if(UPD.state==="downloading"){
+  btn.disabled=true;
+  fill.style.width=(UPD.progress>=0?UPD.progress:8)+"%";
+  txt.textContent="Скачиваю обновление"+(UPD.progress>=0?" — "+UPD.progress+"%":"…");
+  note.textContent="Секундочку, кафе обновляется";
+ }else if(UPD.state==="apply"){
+  btn.disabled=false;fill.style.width="100%";
+  txt.textContent="Применить обновление";
+  note.textContent="Обновление уже скачано";
+ }else{
+  btn.disabled=false;fill.style.width="0%";
+  txt.textContent="Скачать обновление";
+  note.textContent=UPD.failed?"Не получилось скачать, попробуй ещё раз"
+                              :"Скачивание начнётся по кнопке";
+ }
+}
+$("#mbc-upd-btn").addEventListener("click",()=>{
+ if(!window.MbcUpdate)return;
+ audio();sfx("pop");
+ if(UPD.state==="apply"){MbcUpdate.applyUpdate();return;}
+ if(UPD.state!=="available")return;
+ UPD.failed=false;UPD.state="downloading";UPD.progress=0;updSync();
+ MbcUpdate.downloadUpdate();
+});
+document.querySelectorAll("#mbc-upd .upd-daisy img").forEach(im=>{if(A.icon_daisy)im.src=A.icon_daisy;});
+setInterval(updSync,300);
+setTimeout(updCheck,600);
+
 /* ---------- navigation & menu ---------- */
 document.querySelectorAll(".nbtn").forEach(b=>b.addEventListener("click",()=>{
  const nav=b.dataset.nav;sfx("pop");
@@ -2590,6 +2718,7 @@ function showMenu(){
  {const cb=$("#continue-badge");if(sv){cb.textContent=`уровень ${sv.level} · день ${sv.dayCount+1}`;cb.style.display="";}else cb.style.display="none";}
  stopMusic();stopRainSound();
  const v=$("#menuvideo");v.play().catch(()=>{});
+ updCheck();
 }
 let backupTried=false;
 function startGame(state){
