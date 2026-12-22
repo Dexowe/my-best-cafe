@@ -25,6 +25,9 @@ GitHub Pages: https://dexowe.github.io/my-best-cafe/
 одобрения Basov** — `publish-stable.sh` без флага `--approved` ничего не
 делает. То же для отката stable.
 
+**В «Что нового» писать только то, что по факту сделали и Basov одобрил,
+ничего лишнего** (правило Basov, 2026-12-22).
+
 ## Команды
 
 ```
