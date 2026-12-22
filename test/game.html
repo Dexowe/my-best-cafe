@@ -30,6 +30,29 @@ html,body{height:100%;overflow:hidden;background:#2b1d16;font-family:"Segoe UI",
 .mbtn:disabled{opacity:.45}
 .mbtn.love{background:linear-gradient(180deg,rgba(255,217,228,.78),rgba(247,168,192,.72));border-color:rgba(231,84,128,.85);color:#8c2447}
 .mbtn img{width:20px;height:20px;object-fit:contain}
+
+/* Что нового */
+#btn-whatsnew{position:absolute;top:20px;right:20px;z-index:5;display:flex;align-items:center;gap:7px;
+ padding:9px 15px;border:2px solid rgba(217,160,91,.9);border-radius:999px;cursor:pointer;
+ background:linear-gradient(180deg,rgba(255,250,240,.78),rgba(247,227,194,.7));color:#6b4226;
+ font-family:Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.4px;
+ box-shadow:0 5px 16px rgba(80,40,0,.35),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(3px)}
+#btn-whatsnew:active{transform:scale(.96)}
+#btn-whatsnew img{width:21px;height:21px;object-fit:contain;pointer-events:none}
+#btn-whatsnew .newdot{position:absolute;top:-6px;right:-4px;background:#e75480;color:#fff;border:2px solid #fff0f4;
+ border-radius:999px;padding:1px 7px;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.clog{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,248,236,.9));border:1.5px solid rgba(217,160,91,.5);
+ border-radius:18px;padding:13px 15px;margin-bottom:11px;box-shadow:0 2px 8px rgba(120,80,40,.12)}
+.clog .cloghead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.clog .clogver{background:#e75480;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;flex:none}
+.clog .clogtitle{font-family:Georgia,serif;font-weight:700;font-size:16px;color:#6b4226}
+.clog h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#a13a55;margin:9px 0 4px}
+.clog h4.fix{color:#3d8b37}
+.clog ul{list-style:none}
+.clog li{font-size:14px;line-height:1.4;padding-left:17px;position:relative;margin-bottom:3px;color:#5b3a24}
+.clog li:before{content:"♥";position:absolute;left:0;color:#f2a7bb;font-size:11px;top:2px}
+.clog ul.fix li:before{content:"✓";color:#58b368;font-weight:900}
+@media (max-height:430px){#btn-whatsnew{top:9px;right:9px;padding:6px 11px;font-size:13px}#btn-whatsnew img{width:17px;height:17px}}
 /* ---------- GAME ---------- */
 #scene{position:absolute;inset:0;background-size:cover;background-position:center;transition:filter 2s}
 #scenebg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(16px) brightness(.82);transform:scale(1.12)}
@@ -306,7 +329,8 @@ textarea.savebox{width:100%;height:74px;border:2px solid #f0ddc4;border-radius:1
   <div id="menu" class="screen on">
     <video id="menuvideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
     <div class="shade"></div>
-    <div class="title"><h1>My Best Café</h1><p>книжное кафе с садом</p></div><div id="testversion" style="position:absolute;right:14px;bottom:12px;z-index:5;background:rgba(231,84,128,.92);color:#fff;font:700 14px system-ui,sans-serif;padding:5px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.35)">тест v42</div>
+    <div class="title"><h1>My Best Café</h1><p>книжное кафе с садом</p></div>
+    <button id="btn-whatsnew" title="Что нового"><img id="whatsnewimg" alt="">Что нового<span class="newdot">новое</span></button>
     <div class="btns">
       <button class="mbtn" id="btn-continue">Продолжить<i class="lvlbadge" id="continue-badge" style="display:none"></i></button>
       <button class="mbtn" id="btn-new">Начать новую игру</button>
@@ -2480,6 +2504,56 @@ function moveLoop(now){
  if(needRender)scheduleRender(60);
 }
 requestAnimationFrame(moveLoop);
+
+/* ---------- Что нового ----------
+   Каждое обновление: добавь новую запись СВЕРХУ списка.
+   version — номер версии, title — коротко о главном,
+   added — что добавили, fixed — какие проблемы исправили. */
+const CHANGELOG=[
+ {version:43,title:"Что нового и обновления сами",
+  added:["Эта кнопка «Что нового» в главном меню: здесь будем писать, что добавили и что починили",
+         "Игра теперь обновляется сама, без нового APK: новая версия подхватывается при запуске"],
+  fixed:["Прогресс при обновлении не теряется, кафе остаётся твоим"]},
+ {version:40,title:"Размер и коты",
+  added:["Всё стало крупнее и лучше видно: Настя, гости, коты, грядки и столики"],
+  fixed:["Играться можно с обоими котами: Моцарт больше не прячется за декором",
+         "Предметы вернулись на свои места и не налезают друг на друга"]},
+ {version:37,title:"Магазин не прыгает",
+  added:[],
+  fixed:["При покупке в магазине список больше не уезжает вверх, позиция сохраняется",
+         "Покупной декор расставлен по логичным местам во всех сценах"]},
+ {version:36,title:"Наряды Насти",
+  added:["12 нарядов для Насти, каждый покупается и открывается с уровнями, золотой «Кафе мечты» — на 20 уровне",
+         "В кладовой отдельный раздел «Наряды»: нажми на купленный, чтобы переодеться",
+         "В магазине при покупке виден сам наряд, а не просто иконка"],
+  fixed:["Старые фартуки сами стали новыми нарядами, ничего не потерялось"]},
+ {version:35,title:"Красивее и уютнее",
+  added:["Сезонные фоны сада: весна с цветением, лето, осень с листьями, зима со снегом и дымком",
+         "Тёплый свет окон, гирлянд и камина вечером, светлячки, бабочки летом",
+         "Панели в стиле главного меню, экран загрузки с котами, плавные переходы между сценами"],
+  fixed:["Из магазина убрана лишняя кладовая, кнопка полного экрана убрана совсем"]},
+ {version:34,title:"Коты едят из мисок",
+  added:["Ошейники котам: розовые, с ромашкой и колокольчиком, каждому свой",
+         "Моцарт теперь чуть крупнее Хьюстона, как настоящий британский кот"],
+  fixed:["Коты едят именно из своих мисок: корм появляется в миске и убывает, морда над миской",
+         "Миски больше не прыгают и не уезжают при смене сцены"]},
+ {version:32,title:"20 уровней и кладовая",
+  added:["Уровней стало 20, на каждом что-то открывается, пустых нет",
+         "Кладовая с первого уровня: всё, что есть в наличии, по категориям и с галочками",
+         "«Горячий шоколад со стрелки» — тот самый, с парка Стрелки, без зефирки",
+         "Записки теперь раз в 2 уровня"],
+  fixed:["Гости больше не заказывают то, что ещё не открыто на уровне",
+         "Музыка и игра останавливаются, когда игра свёрнута: без тебя кафе не живёт"]},
+];
+function whatsNewPanel(){
+ const items=CHANGELOG.map(e=>`<div class="clog">
+  <div class="cloghead"><span class="clogver">версия ${e.version}</span><span class="clogtitle">${esc(e.title)}</span></div>
+  ${e.added&&e.added.length?`<h4>Добавили</h4><ul>${e.added.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+  ${e.fixed&&e.fixed.length?`<h4 class="fix">Исправили</h4><ul class="fix">${e.fixed.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+ </div>`).join("");
+ openPanel(`<h2>Что нового</h2><p class="sub">Что добавили в кафе и какие проблемы исправили, от свежего к старому</p>
+  ${items}<button class="closebtn" onclick="closePanel()">Закрыть</button>`);}
+
 /* ---------- navigation & menu ---------- */
 document.querySelectorAll(".nbtn").forEach(b=>b.addEventListener("click",()=>{
  const nav=b.dataset.nav;sfx("pop");
@@ -2547,6 +2621,7 @@ $("#btn-new").addEventListener("click",async()=>{
   localStorage.removeItem("mbc_save");}catch(e){}
  startGame(freshState());});
 $("#btn-settings").addEventListener("click",()=>{audio();settingsPanel();});
+$("#btn-whatsnew").addEventListener("click",()=>{audio();sfx("pop");whatsNewPanel();});
 $("#btn-love").addEventListener("click",()=>{
  audio();sfx("chime");vibro([40,60,40]);
  hearts(50,74,26,true);toast("И я тебя люблю",3000);});
@@ -2645,6 +2720,7 @@ setImg("#tut-avatar",A.nastya_outfit_classic_front||A.nastya_front);
 setImg("#coinimg",A.icon_coin);
 setImg("#heartimg",A.icon_heart2||A.icon_heart);
 setImg("#photoimg",A.icon_camera||A.icon_heart);
+setImg("#whatsnewimg",A.icon_gift||A.icon_star);
 setImg("#rotateimg",A.cats_rotate||A.nastya_front);
 document.querySelectorAll(".nbtn img[data-ic]").forEach(im=>{if(A[im.dataset.ic])im.src=A[im.dataset.ic];});}
 $("#btn-collectall").addEventListener("click",collectAll);$("#btn-waterall").addEventListener("click",waterAll);
