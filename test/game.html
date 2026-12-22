@@ -2632,6 +2632,9 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:48,title:"Версия в меню",
+  added:[],
+  fixed:["Слева снизу в главном меню теперь просто текущая версия игры"]},
  {version:47,title:"Лепесток правда падает",
   added:[],
   fixed:["Микромомент в саду теперь правда случается: первый лепесток примерно через минуту в саду, дальше раз в несколько минут"]},
@@ -2692,18 +2695,37 @@ function whatsNewPanel(){
   ${items}<button class="closebtn" onclick="closePanel()">Закрыть</button>`);}
 
 /* ---------- Окошко обновления ----------
-   Приложение (MainActivity) внедряет подпись «тест · игра vNN» /
-   «стабильная · игра vNN» и скрытую плашку #mbc-update-bar с состоянием
-   available/downloading/apply, а скачивание делает мост MbcUpdate.
-   Игра читает канал и версию из подписи, проверяет version.json своего
-   канала и показывает розовое окошко в главном меню. Нет приложения,
-   нет сети или проверка не прошла — окошка нет, игра работает как обычно.
+   Приложение (MainActivity) внедряет подпись версии и скрытую плашку
+   #mbc-update-bar с состоянием available/downloading/apply, а скачивание
+   делает мост MbcUpdate. Канал приложение передаёт в data-атрибутах подписи
+   (старые APK — в её тексте), видимая подпись слева снизу главного меню —
+   только «игра vNN», без канала. Игра проверяет version.json своего канала
+   и показывает розовое окошко в главном меню. Нет приложения, нет сети или
+   проверка не прошла — окошка нет, игра работает как обычно.
    Списка изменений в окошке нет, детали только в «Что нового». */
 const UPD={channel:null,current:0,target:0,state:"none",progress:-1,failed:false,retries:0};
 function updParseNative(){
- const ver=document.getElementById("mbc-version-label");
- if(ver){const m=ver.textContent.match(/(тест|стабильная)[^0-9]*v(\d+)/);
-  if(m){UPD.channel=m[1]==="тест"?"test":"stable";UPD.current=+m[2];}}
+ let ver=document.getElementById("mbc-version-label");
+ if(!ver){ver=document.createElement("div");ver.id="mbc-version-label";
+  ver.style.cssText="position:fixed;left:10px;bottom:8px;z-index:99998;"+
+   "font:12px Georgia,serif;color:#7a5a3a;background:rgba(255,248,235,.75);"+
+   "border:1px solid rgba(201,162,75,.7);border-radius:999px;padding:2px 10px;"+
+   "pointer-events:none";
+  ver.dataset.current=CHANGELOG[0].version;
+  ver.textContent="игра v"+CHANGELOG[0].version;
+  document.body.appendChild(ver);}
+ const m=ver.textContent.match(/(тест|стабильная)[^0-9]*v(\d+)/);
+ if(m){UPD.channel=m[1]==="тест"?"test":"stable";UPD.current=+m[2];}
+ else{
+  if(ver.dataset.channel)UPD.channel=ver.dataset.channel;
+  const cur=+(ver.dataset.current||0)||
+   +((ver.textContent.match(/игра v(\d+)/)||[])[1]||0);
+  if(cur)UPD.current=cur;}
+ if(UPD.channel)ver.dataset.channel=UPD.channel;
+ if(UPD.current){ver.dataset.current=UPD.current;
+  ver.textContent="игра v"+UPD.current;}
+ ver.style.left="10px";ver.style.bottom="8px";
+ ver.style.display=$("#menu").classList.contains("on")?"block":"none";
  const bar=document.getElementById("mbc-update-bar");
  if(bar&&bar.dataset.state&&bar.dataset.state!=="none"){
   const t=bar.textContent.match(/v(\d+)/);if(t)UPD.target=+t[1];
