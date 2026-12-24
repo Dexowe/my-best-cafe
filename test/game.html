@@ -110,9 +110,9 @@ body.photo #photobtn,body.photo #toast,body.photo .hungerbadge{display:none!impo
 @keyframes livefloat{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-10px)}}
 #basketbtn{position:absolute;right:8px;top:58px;z-index:210;border:none;cursor:pointer;font-family:inherit}
 #basketbtn img{width:22px;height:22px;object-fit:contain}
-#night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,58,.62),rgba(16,20,66,.48) 55%,rgba(8,10,40,.58));opacity:0;transition:opacity 2.5s;pointer-events:none;z-index:169}
+#night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,58,.62),rgba(16,20,66,.48) 55%,rgba(8,10,40,.58));opacity:0;transition:opacity 2.5s;pointer-events:none;z-index:55}
 #stars{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 2.5s;background-image:radial-gradient(2px 2px at 12% 14%,#fff,transparent),radial-gradient(1.6px 1.6px at 26% 8%,#ffeec2,transparent),radial-gradient(2.2px 2.2px at 41% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 7%,#fff,transparent),radial-gradient(2px 2px at 66% 15%,#ffeec2,transparent),radial-gradient(1.6px 1.6px at 78% 9%,#fff,transparent),radial-gradient(2px 2px at 90% 17%,#fff,transparent),radial-gradient(1.4px 1.4px at 33% 24%,#fff,transparent),radial-gradient(1.4px 1.4px at 60% 26%,#ffeec2,transparent),radial-gradient(1.5px 1.5px at 84% 28%,#fff,transparent)}
-#warmglow{position:absolute;inset:0;z-index:170;pointer-events:none;opacity:0;transition:opacity 2.5s;background:radial-gradient(34% 46% at 88% 58%,rgba(255,176,84,.34),transparent 70%),radial-gradient(20% 30% at 70% 66%,rgba(255,196,110,.20),transparent 70%)}
+#warmglow{position:absolute;inset:0;z-index:56;pointer-events:none;opacity:0;transition:opacity 2.5s;background:radial-gradient(34% 46% at 88% 58%,rgba(255,176,84,.34),transparent 70%),radial-gradient(20% 30% at 70% 66%,rgba(255,196,110,.20),transparent 70%)}
 #night.on{opacity:1}
 #night.lit{opacity:.22}
 .ent{position:absolute;transform:translate(-50%,-100%);cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -247,7 +247,7 @@ body.photo #hud,body.photo #nav,body.photo #inv,body.photo #goal,body.photo #ope
 #lvlpill{min-width:86px}.nbtn{width:54px;font-size:10px;padding:2px 0 1px}.nbtn img{width:17px;height:17px}#nav{gap:2px;padding-top:4px;padding-bottom:4px}
 #hud{left:70px}#goal{top:80px;font-size:12px}.mbtn{padding:7px;font-size:15px}}
 /* daylight phases + seasons */
-#daylight{position:absolute;inset:0;z-index:175;pointer-events:none;transition:background 1.2s,opacity 1.2s}
+#daylight{position:absolute;inset:0;z-index:54;pointer-events:none;transition:background 1.2s,opacity 1.2s}
 /* Солнце/луна — задний фон неба: слой #gardenfg (дом, деревья, облака из
    того же фона сада, небо прозрачно) лежит поверх них, поэтому они прячутся
    за крышей и кронами, а не висят наклейкой поверх всего. Размер от экрана,
