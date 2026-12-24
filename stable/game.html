@@ -27,7 +27,7 @@ html,body{height:100%;overflow:hidden;background:#2b1d16;font-family:"Segoe UI",
 #pause .mbtn{margin:0 auto 10px}
 #pause .mbtn:last-child{margin-bottom:0}
 .mbtn:active{transform:scale(.97)}
-.mbtn:disabled{opacity:.45}
+.mbtn:disabled{opacity:.38;filter:grayscale(.65)}
 .mbtn.love{background:linear-gradient(180deg,rgba(255,217,228,.78),rgba(247,168,192,.72));border-color:rgba(231,84,128,.85);color:#8c2447}
 .mbtn img{width:20px;height:20px;object-fit:contain}
 
@@ -39,7 +39,7 @@ html,body{height:100%;overflow:hidden;background:#2b1d16;font-family:"Segoe UI",
  box-shadow:0 5px 16px rgba(80,40,0,.35),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(3px)}
 #btn-whatsnew:active{transform:scale(.96)}
 #btn-whatsnew img{width:21px;height:21px;object-fit:contain;pointer-events:none}
-#btn-whatsnew .newdot{position:absolute;top:-6px;right:-4px;background:#e75480;color:#fff;border:2px solid #fff0f4;
+#btn-whatsnew .newdot{position:absolute;top:-9px;right:-5px;background:#e75480;color:#fff;border:2px solid #fff0f4;
  border-radius:999px;padding:1px 7px;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .clog{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,248,236,.9));border:1.5px solid rgba(217,160,91,.5);
  border-radius:18px;padding:13px 15px;margin-bottom:11px;box-shadow:0 2px 8px rgba(120,80,40,.12)}
@@ -52,7 +52,7 @@ html,body{height:100%;overflow:hidden;background:#2b1d16;font-family:"Segoe UI",
 .clog li{font-size:14px;line-height:1.4;padding-left:17px;position:relative;margin-bottom:3px;color:#5b3a24}
 .clog li:before{content:"♥";position:absolute;left:0;color:#f2a7bb;font-size:11px;top:2px}
 .clog ul.fix li:before{content:"✓";color:#58b368;font-weight:900}
-@media (max-height:430px){#btn-whatsnew{top:9px;right:9px;padding:6px 11px;font-size:13px}#btn-whatsnew img{width:17px;height:17px}}
+@media (max-height:430px){#btn-whatsnew{top:12px;right:9px;padding:6px 11px;font-size:13px}#btn-whatsnew img{width:17px;height:17px}}
 /* Окошко обновления: розовое, по центру, меню перекрыто, скипнуть нельзя.
    Старая плашка приложения больше не нужна, окошко показывает сама игра. */
 #mbc-update-bar{display:none!important}
@@ -100,7 +100,7 @@ body.photo #photobtn,body.photo #toast,body.photo .hungerbadge{display:none!impo
 @keyframes steamrise{0%{transform:translate(-50%,6px) scale(.7);opacity:0}35%{opacity:.8}100%{transform:translate(-38%,-12px) scale(1.25);opacity:0}}
 .ent>img.regbadge{position:absolute;left:50%;top:-14%;transform:translateX(-50%);width:20%;pointer-events:none;z-index:8}
 .ent>img.accessory{position:absolute;left:50%;top:0%;width:36%;transform:translateX(-50%);pointer-events:none;z-index:7}
-.catname{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);background:rgba(255,248,232,.88);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800;color:#6b4226;pointer-events:none;white-space:nowrap}
+.catname{position:absolute;left:50%;top:-46%;transform:translateX(-50%);z-index:30;background:rgba(255,248,232,.96);box-shadow:0 1px 5px rgba(80,40,0,.25);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800;color:#6b4226;pointer-events:none;white-space:nowrap}
 .livefx{position:absolute;pointer-events:none;z-index:6;animation:livefloat 7s ease-in-out infinite}
 #birdfly{position:absolute;left:0;top:13%;width:4.2%;z-index:2;pointer-events:none;opacity:0;will-change:transform,opacity}
 #birdfly img{width:100%;display:block;animation:birdbob .55s ease-in-out infinite}
@@ -127,7 +127,7 @@ body.photo #photobtn,body.photo #toast,body.photo .hungerbadge{display:none!impo
 .plot.next{border-color:rgba(255,248,232,.95);background:rgba(255,248,232,.16)}
 .plot .plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;opacity:.95;pointer-events:none}
 .tableent{width:11.4%}
-.tableent.ghost{opacity:.38;filter:saturate(.4)}
+.tableent.ghost{opacity:.2;filter:saturate(.25)}
 .ent>img.tablecup{position:absolute;left:50%;top:8%;width:17%;transform:translateX(-50%);pointer-events:none;z-index:6;filter:drop-shadow(0 2px 3px rgba(90,50,20,.35))}
 .tableent .plus{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:26%;pointer-events:none}
 .decor.glow>img{filter:brightness(1.18) drop-shadow(0 0 14px rgba(255,200,90,.95))}
@@ -179,7 +179,7 @@ body.photo #hud,body.photo #nav,body.photo #inv,body.photo #goal,body.photo #ope
 .chip{background:rgba(255,248,232,.72);border-radius:999px;padding:2px 9px 2px 3px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:3px;box-shadow:0 2px 8px rgba(80,40,0,.22)}
 .chip img{width:21px;height:21px;object-fit:contain}
 #goal{position:absolute;right:8px;top:100px;cursor:pointer;z-index:209;background:rgba(91,58,36,.78);color:#fff3df;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;text-align:center;max-width:min(36%,340px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tut{position:absolute;left:50%;transform:translateX(-50%);top:62px;z-index:212;box-shadow:0 0 0 9999px rgba(60,35,15,.10),0 6px 24px rgba(80,40,0,.30);background:rgba(255,248,232,.88);border-radius:18px;padding:8px 12px;box-shadow:0 6px 24px rgba(80,40,0,.30);width:min(54%,400px);display:none;align-items:center;gap:10px}
+#tut{position:absolute;left:50%;transform:translateX(-50%);top:62px;z-index:212;box-shadow:0 0 0 9999px rgba(60,35,15,.10),0 6px 24px rgba(80,40,0,.30);background:rgba(255,248,232,.98);border-radius:18px;padding:8px 12px;box-shadow:0 6px 24px rgba(80,40,0,.30);width:min(54%,400px);display:none;align-items:center;gap:10px}
 #tut-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top center;flex:none;border:2px solid #f2a7bb;background:#ffe9f0}
 #tut .tutbody{flex:1;min-width:0}
 #tut-dots{font-size:10px;letter-spacing:3px;color:#d8b98f}
@@ -200,6 +200,7 @@ body.photo #hud,body.photo #nav,body.photo #inv,body.photo #goal,body.photo #ope
 .panel{position:absolute;inset:0;z-index:300;background:rgba(60,35,15,.45);display:none;justify-content:flex-end}
 .panel.on{display:flex}
 .sheet{background:#fff8ec;width:min(540px,76%);height:100%;overflow-y:auto;overflow-anchor:none;border-radius:26px 0 0 26px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.panelx{position:sticky;top:0;float:right;z-index:5;width:38px;height:38px;border:none;border-radius:50%;background:#f2a7bb;color:#6d1f36;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(80,40,0,.25)}
 .sheet h2{font-family:Georgia,serif;font-size:25px;margin-bottom:4px;position:sticky;top:-16px;background:#fff8ec;padding:10px 0 6px;z-index:3}
 .sheet .sub{color:#7a5638;margin-bottom:13px;font-size:13.5px;line-height:1.4}
 .sheet h3{margin:14px 0 8px;font-size:16px}
@@ -243,7 +244,7 @@ body.photo #hud,body.photo #nav,body.photo #inv,body.photo #goal,body.photo #ope
 #tut{top:52px;width:min(66%,400px);padding:6px 9px}#tut-avatar{width:34px;height:34px}#tut p{font-size:12.5px}
 #goal{top:74px;font-size:11px}.pill{font-size:11px}}
 @media (max-height:430px){.pill{font-size:12px;padding:5px 8px;gap:4px}.pill img{width:16px;height:16px}
-#lvlpill{min-width:86px}.nbtn{width:56px;font-size:10.5px;padding:3px 0 2px}.nbtn img{width:19px;height:19px}#nav{gap:3px}
+#lvlpill{min-width:86px}.nbtn{width:54px;font-size:10px;padding:2px 0 1px}.nbtn img{width:17px;height:17px}#nav{gap:2px;padding-top:4px;padding-bottom:4px}
 #hud{left:70px}#goal{top:80px;font-size:12px}.mbtn{padding:7px;font-size:15px}}
 /* daylight phases + seasons */
 #daylight{position:absolute;inset:0;z-index:175;pointer-events:none;transition:background 1.2s,opacity 1.2s}
@@ -962,7 +963,7 @@ function openPanel(html,keepScroll){panelOpenedAt=Date.now();const sh=$("#sheet"
   :keepScroll===true?(pendingPanelScroll!==null?pendingPanelScroll
    :($("#panel").classList.contains("on")?sh.scrollTop:0)):0;
  if(keepScroll!==undefined)pendingPanelScroll=null;
- sh.innerHTML=html;$("#panel").classList.add("on");
+ sh.innerHTML='<button class="panelx" onclick="closePanel()" aria-label="Закрыть">✕</button>'+html;$("#panel").classList.add("on");
  const restoreScroll=()=>{if(gen===panelGen)sh.scrollTop=y;};
  restoreScroll();applyTextSize();restoreScroll();
  requestAnimationFrame(restoreScroll);setTimeout(restoreScroll,80);
@@ -1505,6 +1506,7 @@ function renderTutorial(){
  $("#tut-start").style.display=S.tutorial<0?"block":"none";
  $("#tut-skip").style.display="inline-block";
  if(S.tutorial<0){
+  const t=$("#toast");t.classList.remove("on");toastQueue.length=0;toastBusy=false;
   $("#tut-step").textContent="My Best Café";
   $("#tut-text").textContent="Построй уютное книжное кафе мечты: выращивай ромашки, угощай гостей, собирай книги и читай письма. Коты уже на месте.";
   return;}
@@ -2568,7 +2570,7 @@ function renderLiveBg(){
  const bf=$("#birdfly");
  if(bf){const showBird=S.scene==="garden"&&(dayPhase()==="day"||dayPhase()==="morning")&&(season()==="spring"||season()==="summer")&&A.bird;
   if(showBird){const bi=bf.querySelector("img");if(bi&&!bi.src)bi.src=A.bird;bf.classList.add("fly");}
-  else bf.classList.remove("fly");}
+  else{bf.classList.remove("fly");bf.style.opacity="0";} if(showBird)bf.style.opacity="";}
  if(S.scene==="garden"){
   if(isNight()||dayPhase()==="evening"){add(A.firefly,36,62,3,0);add(A.firefly,58,70,2.4,2);add(A.firefly,70,58,2.8,4);}
   add(A.chimney_smoke,86,8,7,1);
@@ -2799,6 +2801,15 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:53,title:"Чистка интерфейса",
+  added:[],
+  fixed:["Подпись версии в меню снова совпадает с версией игры",
+         "Первый экран обучения больше не просвечивает: текст цели не налезает на приветствие",
+         "Имена Хьюстона и Моцарта больше не закрываются мисками",
+         "Левая колонка кнопок убрана компактнее: «Почта» не упирается в край экрана",
+         "Бейдж «новое» в меню не срезается сверху, а «Продолжить» без сохранения явно отключена",
+         "В панелях, включая магазин, появилась видимая кнопка закрытия ✕ сверху",
+         "Птица больше не залетает внутрь кафе, а будущий столик-призрак стал бледнее"]},
  {version:47,title:"Коты, дождь и солнце",
   added:[],
   fixed:["Солнце и луна теперь на небе задним фоном: прячутся за деревьями, облаками и крышей, а не висят поверх всего",
@@ -3025,8 +3036,7 @@ function startGame(state){
   ensureDailyGoals();applyTextSize();
   render();audio();startMusic();
   tutAutoSkip();render();
-  if(tutActive())toast("Добро пожаловать в My Best Café!");
-  else toast("С возвращением в кафе!");
+  if(!tutActive())toast("С возвращением в кафе!");
   spawnT=6;
  }catch(e){
   errLog.push(String(e&&e.message||e).slice(0,160));
