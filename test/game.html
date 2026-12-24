@@ -478,7 +478,8 @@ function recipeAvailable(k,level,ignoreSeason){const r=RECIPES[k];if(!r||r.lvl>l
  if(!ignoreSeason&&r.season&&!r.season.includes(season()))return false;
  return Object.keys(r.need).every(ing=>ingredientLvl(ing)<=level
   &&(ignoreSeason||!CROPS[ing]||!CROPS[ing].season||CROPS[ing].season.includes(season())));}
-function availableRecipes(level){const list=Object.keys(RECIPES).filter(k=>recipeAvailable(k,level));
+function availableRecipes(level){let list=Object.keys(RECIPES).filter(k=>recipeAvailable(k,level));
+ if(level>=13)list=list.filter(k=>k!=="hotchoc");
  return list.length?list:["daisytea"];}
 const ITEM_NAME={daisy:"ромашки",mint:"мята",strawberry:"клубника",tulip:"тюльпаны",lavender:"лаванда",pumpkin:"тыква",snowdrop:"подснежники",flour:"мука",milk:"молоко",beans:"зёрна",cocoa:"какао"};
 const ITEM_ICON={daisy:"icon_daisy",mint:"icon_mint",strawberry:"icon_strawberry",tulip:"icon_tulip",lavender:"icon_lavender",pumpkin:"icon_pumpkin",snowdrop:"icon_snowdrop",flour:"icon_flour",milk:"icon_milk",beans:"icon_beans",cocoa:"icon_cocoa"};
@@ -1317,7 +1318,7 @@ function collectAll(){if(nastya.busy||actQueue.length){toast("Настя зан�
 function waterAll(){if(nastya.busy||actQueue.length){toast("Настя занята, секундочку");return;}
  let n=0;S.beds.forEach(b=>{if(b.unlocked&&b.crop&&(b.stage==="planted"||(b.stage==="growing"&&(b.moist??.5)<.3))){
   b.stage="growing";b.moist=1;S.stats.watered++;n++;}});
- if(n){addXP(n);sfx("water");toast(`Полито: ${n} ${bedWord(n)}. Сад доволен`);save();render();
+ if(n){addXP(Math.ceil(n/2));sfx("water");toast(`Полито: ${n} ${bedWord(n)}. Сад доволен`);save();render();
   if(S.tutorial===1)tutAdvance(1);}}
 function renderQueue(){
  if(S.scene!=="cafe")return;
@@ -1532,9 +1533,8 @@ function tutAdvance(step){
  if(S.tutorial!==step)return;
  if(step===0&&S.scene!=="garden")return;
  S.tutorial=step+1;tutAutoSkip();
- if(S.tutorial===5){unlockFeature("mail","почта");}
- if(S.tutorial===5){unlockFeature("recipes","рецепты");}
- if(S.tutorial===6){unlockFeature("shop","магазин");}
+ if(S.tutorial>=5){unlockFeature("mail","почта");unlockFeature("recipes","рецепты");}
+ if(S.tutorial>=6){unlockFeature("shop","магазин");}
  if(S.tutorial>=11){S.tutorial=99;S.tutDone=true;tutReplay=false;S.tutReplay=false;clearTutGlow();
   toast("Обучение пройдено! Кафе твоё, Бубелечек",3600);hearts(50,40,14,true);}
  save();render();}
@@ -1677,7 +1677,7 @@ function bedClick(i){
  if(bed.stage==="planted"||(bed.stage==="growing"&&(bed.moist??.5)<.35)){
   act(x+5,y+2.5,"nastya_water",1100,()=>{
    if(!bed.crop||!(bed.stage==="planted"||(bed.stage==="growing"&&(bed.moist??.5)<.35)))return;
-   bed.stage="growing";bed.moist=1;S.stats.watered++;sfx("water");addXP(2);
+   bed.stage="growing";bed.moist=1;S.stats.watered++;sfx("water");addXP(1);
    if(Math.random()<.4)say(Math.random()<.5?"угу":"мг");tutAdvance(1);},"water"+i);
   return;}
  if(bed.stage==="ready"||bed.stage==="wilted"){
@@ -2021,6 +2021,8 @@ function shopPanel(keepScroll){if(!keepScroll)pendingPanelScroll=null;
  const sinkRows=`
   <div class="row"><img src="${A.cat_bowl_full||A.cat_bowl}" alt=""><div class="grow"><b>Угощение котам</b><small>уют +1 на игровой день</small></div>
    <button class="buy" ${S.coins<50||S.catTreatDay===S.dayCount?"disabled":""} onclick="buySink('treat')">${S.catTreatDay===S.dayCount?"Сегодня уже":"50"}</button></div>
+  <div class="row"><img src="${A.icon_daisy}" alt=""><div class="grow"><b>Цветы на столики</b><small>уют +1 на игровой день</small></div>
+   <button class="buy" ${S.coins<80||S.flowerDay===S.dayCount?"disabled":""} onclick="buySink('flowers')">${S.flowerDay===S.dayCount?"Сегодня уже":"80"}</button></div>
   <div class="row"><img src="${A.bookshelf_few}" alt=""><div class="grow"><b>Новые книги в коллекцию</b><small>куплено: ${S.booksBought||0} · каждые 3 книги дают очко уюта</small></div>
    <button class="buy" ${S.coins<120?"disabled":""} onclick="buySink('book')">120</button></div>`;
  const catBody={expand:`<h3>Грядки и столики</h3>${expandRows}${hallRow}`,
@@ -2206,7 +2208,7 @@ function pantryItems(){
    sub:S.outfit===o.id?"надет сейчас":owned?"нажми, чтобы надеть":S.level<o.lvl?"откроется на уровне "+o.lvl+" · "+o.price+" "+coinsWord(o.price):o.price+" "+coinsWord(o.price)+" в магазине"});});
  return items;
 }
-function pantryPanel(cat,keepScroll){if(!keepScroll)pendingPanelScroll=null;
+function pantryPanel(cat,keepScroll){if(!keepScroll){pendingPanelScroll=null;pantryQuery="";}
  if(cat)pantryCat=cat;
  const cats=[["all","Всё"],["harvest","Урожай"],["seeds","Семена"],["ing","Ингредиенты"],
   ["recipes","Рецепты"],["decor","Декор"],["outfits","Наряды"]];
@@ -2303,7 +2305,7 @@ function helpPanel(){
      ["Сезоны и события","Весной тюльпаны, летом лаванда, осенью тыква, зимой подснежники. События игровых дней видны в «Целях»."],
      ["Уют","Столики, декор, полки и рецепты поднимают уют: гости чаще и чаевые лучше. Нажми на сердечко сверху — там разбивка."],
      ["Коты","Гладь, корми из мисок, играй пёрышком. Сытые Хьюстон и Моцарт дают уют на день и иногда приносят подарки."],
-     ["Цель","Главы «Кафе мечты» в кнопке «Цели», там же цели на сегодня, достижения и журнал. Письма приходят за каждый уровень."]]
+     ["Цель","Главы «Кафе мечты» в кнопке «Цели», там же цели на сегодня, достижения и журнал. Письма приходят раз в два уровня."]]
    .map(([t,x])=>`<div class="row"><div class="grow"><b>${t}</b><small>${x}</small></div></div>`).join("")}
   <button class="closebtn" onclick="settingsPanel()">Назад</button>`);}
 function photoMode(){closePanel();document.body.classList.add("photo");
@@ -2801,7 +2803,15 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
- {version:53,title:"Чистка интерфейса",
+ {version:54,title:"Баги и баланс",
+  added:["В магазине появились цветы на столики: уют на игровой день"],
+  fixed:["Обучение больше не застревает на шаге с почтой: почта и рецепты открываются как положено",
+         "Миска больше не остаётся полной, из которой никто не ест, после выхода в меню",
+         "Полив даёт меньше опыта: главный опыт теперь за гостей, а не за лейку",
+         "Гости больше не заказывают обычный горячий шоколад, когда открыт шоколад со стрелки",
+         "Справка честно говорит, что письма приходят раз в два уровня",
+         "Поиск в кладовой сбрасывается при открытии"]},
+ {version:48,title:"Чистка интерфейса",
   added:[],
   fixed:["Подпись версии в меню снова совпадает с версией игры",
          "Первый экран обучения больше не просвечивает: текст цели не налезает на приветствие",
@@ -3032,7 +3042,7 @@ function startGame(state){
   const v=$("#menuvideo");v.pause();
   nastya.x=S.scene==="cafe"?12:S.scene==="hall"?88:68;nastya.y=86;nastya.pose="nastya_front";
   cats.forEach(c=>{const h=CAT_HOME[S.scene][c.id];c.x=h[0];c.y=h[1];c.tx=h[0];c.ty=h[1];
-   c.state="idle";c.pose=c.id==="mozart"?"loaf":"sit";});
+   c.state="idle";c.pose=c.id==="mozart"?"loaf":"sit";c.bowlFull=false;c.eatT=0;c.t=4+Math.random()*5;});
   ensureDailyGoals();applyTextSize();
   render();audio();startMusic();
   tutAutoSkip();render();
