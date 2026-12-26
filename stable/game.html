@@ -460,6 +460,7 @@ const RECIPES={
  cake:{name:"Клубничный тортик",icon:"icon_cake2",need:{strawberry:2,flour:1},price:45,xp:20,lvl:5},
  coffee:{name:"Кофе",icon:"icon_coffee2",need:{beans:1,milk:1},price:38,xp:18,lvl:7},
  lemonade:{name:"Лимонад с мятой",icon:"icon_lemonade2",need:{mint:1,strawberry:1},price:34,xp:16,lvl:5,season:["spring","summer"]},
+ strawberrytea:{name:"Клубничный чай",icon:"icon_strawberry_tea",need:{strawberry:2,mint:1},price:36,xp:18,lvl:6},
  hotchoc:{name:"Горячий шоколад",icon:"icon_hotchoc",need:{cocoa:1,milk:1},price:42,xp:18,lvl:8,season:["autumn","winter"]},
  daisylatte:{name:"Ромашковый латте",icon:"icon_latte",need:{beans:1,milk:1,daisy:1},price:52,xp:24,lvl:10},
  milkshake:{name:"Клубничный милкшейк",icon:"icon_milkshake",need:{strawberry:2,milk:1,mint:1},price:54,xp:26,lvl:12,season:["spring","summer"]},
@@ -477,7 +478,7 @@ const RECIPES={
  mulled:{name:"Глинтвейн безалкогольный",icon:"icon_hotchoc",need:{rosehip:1,strawberry:1,cocoa:1},price:96,xp:46,lvl:38,season:["autumn","winter"]},
  lilaclemonade:{name:"Лимонад с сиренью",icon:"icon_lemonade2",need:{violet:1,mint:1,strawberry:1},price:92,xp:44,lvl:43,season:["spring","summer"]},
  dream47:{name:"Кафе мечты фирменный",icon:"icon_dream_cafe",need:{daisy:2,sunflower:1,beans:1,milk:1},price:130,xp:62,lvl:47,season:["spring","summer","autumn","winter"]}};
-const MG_TITLES={minttea:"Наливай мятный чай",daisytea:"Наливай ромашковый чай",cake:"Укрась тортик",coffee:"Сделай пенку на кофе",lemonade:"Наливай лимонад",hotchoc:"Взбей горячий шоколад",daisylatte:"Нарисуй ромашку на латте",milkshake:"Взбей милкшейк",choccake:"Укрась шоколадный торт",mintcocoa:"Посыпь какао мятой",dreamcafe:"Собери десерт мечты",tuliptea:"Наливай тюльпановый чай",lavlatte:"Нарисуй лаванду на латте",pumpkinpie:"Укрась тыквенный пирог",snowcocoa:"Посыпь какао подснежником",hotchocstrelki:"Взбей горячий шоколад со стрелки",suntea:"Наливай подсолнуховый чай",violetlatte:"Нарисуй фиалку на латте",rosehiptea:"Наливай шиповниковый чай",mulled:"Согрей глинтвейн",lilaclemonade:"Наливай лимонад с сиренью",dream47:"Собери фирменный десерт"};
+const MG_TITLES={minttea:"Наливай мятный чай",daisytea:"Наливай ромашковый чай",cake:"Укрась тортик",coffee:"Сделай пенку на кофе",lemonade:"Наливай лимонад",strawberrytea:"Наливай клубничный чай",hotchoc:"Взбей горячий шоколад",daisylatte:"Нарисуй ромашку на латте",milkshake:"Взбей милкшейк",choccake:"Укрась шоколадный торт",mintcocoa:"Посыпь какао мятой",dreamcafe:"Собери десерт мечты",tuliptea:"Наливай тюльпановый чай",lavlatte:"Нарисуй лаванду на латте",pumpkinpie:"Укрась тыквенный пирог",snowcocoa:"Посыпь какао подснежником",hotchocstrelki:"Взбей горячий шоколад со стрелки",suntea:"Наливай подсолнуховый чай",violetlatte:"Нарисуй фиалку на латте",rosehiptea:"Наливай шиповниковый чай",mulled:"Согрей глинтвейн",lilaclemonade:"Наливай лимонад с сиренью",dream47:"Собери фирменный десерт"};
 const ING={flour:{name:"Мука",price:8,icon:"icon_flour",lvl:3},milk:{name:"Молоко",price:8,icon:"icon_milk",lvl:5},beans:{name:"Кофейные зёрна",price:12,icon:"icon_beans",lvl:7},cocoa:{name:"Какао",price:10,icon:"icon_cocoa",lvl:8}};
 const ING_WHERE={flour:"купи в магазине",milk:"купи в магазине",beans:"купи в магазине",cocoa:"купи в магазине",
  daisy:"посади в саду",mint:"посади в саду",strawberry:"посади в саду",tulip:"посади весной",lavender:"посади летом",pumpkin:"посади осенью",snowdrop:"посади зимой",sunflower:"посади летом",violet:"посади весной",rosehip:"посади осенью"};
@@ -2931,6 +2932,9 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:52,title:"Клубничный чай",
+  added:["Новый рецепт «Клубничный чай» открывается на 6 уровне: 2 клубники и 1 мята, гости заказывают его круглый год"],
+  fixed:[]},
  {version:51,title:"Сезоны за окном",
   added:["Сезонные фоны кафе и зала: осенью за окном золотые деревья, зимой снег и заснеженные деревья, а внутри тепло"],
   fixed:["Убрали призрачный силуэт дома и окна на стене кафе"]},
