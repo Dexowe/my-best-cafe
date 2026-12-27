@@ -261,7 +261,7 @@ body.photo #hud,body.photo #nav,body.photo #inv,body.photo #goal,body.photo #ope
 .bed.soil-dry>img:first-of-type{filter:brightness(1.14) sepia(.35) saturate(.8)}
 .bed.soil-semi>img:first-of-type{filter:brightness(1.0) sepia(.08)}
 .bed.soil-wet>img:first-of-type{filter:brightness(.84) saturate(1.18)}
-#opensign{position:absolute;z-index:211;right:8px;bottom:8px;border:none;cursor:pointer;background:rgba(255,248,232,.72);
+#opensign{position:absolute;z-index:211;right:8px;top:58px;border:none;cursor:pointer;background:rgba(255,248,232,.72);
  border-radius:12px;padding:4px 8px;font-weight:900;font-size:11.5px;opacity:.88;color:#6b4226;box-shadow:0 3px 10px rgba(80,40,0,.35);
  display:none;align-items:center;gap:5px;font-family:inherit}
 #opensign img{width:20px;height:20px;object-fit:contain}
@@ -2959,7 +2959,8 @@ requestAnimationFrame(moveLoop);
 const CHANGELOG=[
  {version:69,title:"Хьюстон снова настоящий",
   added:[],
-  fixed:["Исправили пропорции Хьюстона: он больше не вытянутый, во всех позах и ошейниках"]},
+  fixed:["Исправили пропорции Хьюстона: он больше не вытянутый, во всех позах и ошейниках",
+         "Плашка «Вечерние заказы» больше не перекрывает миску кота"]},
  {version:68,title:"Гирлянду можно убрать",
   added:["В кладовой у купленной гирлянды появилась кнопка «Убрать» и «Добавить»: фон кафе и зала меняется, выбор сохраняется"],
   fixed:[]},
