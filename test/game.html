@@ -296,6 +296,7 @@ body.photo #hud,body.photo #nav,body.photo #inv,body.photo #goal,body.photo #ope
 .pantryitem .wornbadge{position:absolute;top:7px;left:7px;background:#f2a7bb;color:#6d1f36;border-radius:999px;padding:2px 9px;font-weight:900;font-size:11.5px}
 .pantrysearch{width:100%;border:2px solid #f0ddc4;border-radius:999px;padding:11px 16px;font-size:15px;font-family:inherit;margin-bottom:11px;background:#fff;color:#5b3a24;outline:none}
 .pantrysearch:focus{border-color:#f2a7bb}
+.pantryitem .pantrybtn{margin-top:8px;border:none;border-radius:999px;padding:7px 16px;background:#f2a7bb;color:#6d1f36;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(180,80,110,.35)}
 .seg{display:flex;gap:6px}.seg button{border:none;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;background:#f0ddc4;color:#6b4226;font-family:inherit}
 .seg button.on{background:#f2a7bb;color:#6d1f36}
 /* weather */
@@ -717,7 +718,7 @@ function freshState(){return{v:4,coins:60,xp:0,level:1,scene:"garden",
  beds:BED_POS.map((_,i)=>({unlocked:[0,1,4,5].includes(i),crop:null,stage:"empty",t:0,growT:0,moist:.5})),
  tables:TABLE_POS.map((_,i)=>({unlocked:i===0,visitor:null})),
  hallTables:[0,1,2,3].map(i=>({unlocked:i===0,visitor:null})),
- decor:{},wreath:null,collars:{houston:false,mozart:false},accessories:[],accessoryWear:{clip:false,scarf:false},collarColors:{},lettersRead:[],dayT:0,started:true,tutorial:-1,tutDone:false,lightsOn:false,
+ decor:{},garlandShown:{garland:true,hall_garland:true},wreath:null,collars:{houston:false,mozart:false},accessories:[],accessoryWear:{clip:false,scarf:false},collarColors:{},lettersRead:[],dayT:0,started:true,tutorial:-1,tutDone:false,lightsOn:false,
  unlocks:{shop:false,mail:false,recipes:false}};}
 function num(x,def,min,max){x=typeof x==="number"?x:parseFloat(x);
  if(!Number.isFinite(x))return def;return Math.max(min,Math.min(max,x));}
@@ -766,6 +767,9 @@ function sanitize(old){
  if(!s.hallUnlocked)s.hallTables.forEach(t=>t.visitor=null);
  if(!s.hallTables.some(t=>t.unlocked))s.hallTables[0].unlocked=true;
  s.decor={};DECOR.forEach(d=>{if(old.decor&&old.decor[d.id]===true)s.decor[d.id]=true;});
+ const oldGarlandShown=old.garlandShown&&typeof old.garlandShown==="object"?old.garlandShown:{};
+ s.garlandShown={garland:!(s.decor.garland&&oldGarlandShown.garland===false),
+  hall_garland:!(s.decor.hall_garland&&oldGarlandShown.hall_garland===false)};
  const oldCollars=old.collars&&typeof old.collars==="object"?old.collars:{};
  const legacyCollars=!!(old.decor&&old.decor.cat_collars===true);
  s.collars={houston:legacyCollars||oldCollars.houston===true,mozart:legacyCollars||oldCollars.mozart===true};
@@ -876,10 +880,18 @@ window.addEventListener("storage",e=>{if(e.key==="mbc_save"&&S&&e.newValue){
 function loadSave(){try{return migrate(JSON.parse(localStorage.getItem("mbc_save")))}catch(e){return null}}
 function loadBackup(){try{return migrate(JSON.parse(localStorage.getItem("mbc_save_backup")))}catch(e){return null}}
 function saveSettings(){try{localStorage.setItem("mbc_settings",JSON.stringify(settings));}catch(e){}}
+function garlandShown(id){return !!(S&&S.decor&&S.decor[id]&&(!S.garlandShown||S.garlandShown[id]!==false));}
+function toggleGarland(id){
+ if(!["garland","hall_garland"].includes(id)||!S.decor[id])return;
+ if(!S.garlandShown)S.garlandShown={garland:true,hall_garland:true};
+ S.garlandShown[id]=!garlandShown(id);
+ sfx("pop");vibro(30);save();render();
+ toast(S.garlandShown[id]?"Гирлянда добавлена":"Гирлянда убрана");
+ pantryPanel(null,true);}
 /* cozy: tables + decor + recipes -> guests come more often, tip better */
 function cozyPoints(){
  let p=unlockedTables()-1+(S.hallUnlocked?2:0);
- DECOR.forEach(d=>{if(!S.decor[d.id]||d.wreath)return;
+ DECOR.forEach(d=>{if(!S.decor[d.id]||d.wreath||(d.id.includes("garland")&&!garlandShown(d.id)))return;
   if(d.id==="bookshelf_few"&&S.decor.bookshelf_full)return;
   p+=d.cozy||1;});
  p+=Object.values(RECIPES).filter(r=>r.lvl<=S.level).length-1;
@@ -893,7 +905,7 @@ function cozyPoints(){
 function cozyBreakdown(){const rows=[];
  rows.push(["Столики",unlockedTables()-1]);
  if(S.hallUnlocked)rows.push(["Второй зал",2]);
- DECOR.forEach(d=>{if(S.decor[d.id]&&!d.wreath&&!(d.id==="bookshelf_few"&&S.decor.bookshelf_full))
+ DECOR.forEach(d=>{if(S.decor[d.id]&&!d.wreath&&!(d.id.includes("garland")&&!garlandShown(d.id))&&!(d.id==="bookshelf_few"&&S.decor.bookshelf_full))
   rows.push([d.name,d.cozy||1]);});
  rows.push(["Открытые рецепты",Object.values(RECIPES).filter(r=>r.lvl<=S.level).length-1]);
  if(S.collars&&S.collars.houston)rows.push(["Ошейник Хьюстона",1]);
@@ -1265,7 +1277,7 @@ function scheduleRender(ms){const wait=Math.max(0,(ms||700)-(Date.now()-lastRend
  if(renderTimer)return;renderTimer=setTimeout(()=>{renderTimer=null;if(S)render();},wait);}
 function render(){
  lastRenderAt=Date.now();
- const garlandOn=S.scene==="hall"?!!S.decor.hall_garland:S.scene==="cafe"?!!S.decor.garland:false;
+ const garlandOn=S.scene==="hall"?garlandShown("hall_garland"):S.scene==="cafe"?garlandShown("garland"):false;
  const sceneBase=S.scene==="garden"?"scene_garden":S.scene==="hall"?"scene_hall":"scene_cafe";
  const sceneSeasonKey=season()==="autumn"||season()==="winter"?"_"+season():"";
  const sceneImg=garlandOn?(A[sceneBase+sceneSeasonKey+"_garland"]||A[sceneBase+"_garland"]||A[sceneBase+sceneSeasonKey]||A[sceneBase])
@@ -2107,7 +2119,7 @@ function shopPanel(keepScroll){if(!keepScroll)pendingPanelScroll=null;
    <button class="buy" ${owned?(S.wreath===d.id?"disabled":""):(locked||S.coins<d.price?"disabled":"")} onclick="${owned?`chooseWreath('${d.id}');shopPanel(true)`:`buyDecor('${d.id}')`}">
    ${owned?(S.wreath===d.id?"Висит":"Повесить"):`<img src="${A.icon_coin}" alt="">${d.price}`}</button></div>`;
   return `<div class="row ${locked&&!owned?"locked":""}"><img src="${A[d.asset||d.id]}" alt=""><div class="grow"><b>${d.name}</b>
-   <small>${owned?"уже стоит":locked?(d.scene==="hall"&&!S.hallUnlocked?"сначала открой второй зал":d.needs&&!S.decor[d.needs]?"сначала купи книжную полку":"откроется на уровне "+d.lvl):"уют +"+(d.cozy||1)+" · поставим сразу"}</small></div>
+   <small>${owned?(d.id.includes("garland")?(garlandShown(d.id)?"висит сейчас · убрать можно в кладовой":"убрана · добавить можно в кладовой"):"уже стоит"):locked?(d.scene==="hall"&&!S.hallUnlocked?"сначала открой второй зал":d.needs&&!S.decor[d.needs]?"сначала купи книжную полку":"откроется на уровне "+d.lvl):"уют +"+(d.cozy||1)+" · поставим сразу"}</small></div>
    <button class="buy" ${owned||locked||S.coins<d.price?"disabled":""} onclick="buyDecor('${d.id}')">
    ${owned?"Куплено":`<img src="${A.icon_coin}" alt="">${d.price}`}</button></div>`;};
  const bookRows=DECOR.filter(d=>d.id.startsWith("bookshelf")).map(decorRow).join("");
@@ -2231,7 +2243,7 @@ function buyDecor(id){const d=DECOR.find(x=>x.id===id);
  if(!d||S.coins<d.price||S.decor[id]||S.level<d.lvl||(d.needs&&!S.decor[d.needs])||(d.scene==="hall"&&!S.hallUnlocked))return;
  buyGuard(d.price,d.name,()=>{
   if(S.decor[id]||S.coins<d.price)return;
-  S.coins-=d.price;S.decor[id]=true;if(d.wreath)S.wreath=id;
+  S.coins-=d.price;S.decor[id]=true;if(d.wreath)S.wreath=id;if(id.includes("garland")){if(!S.garlandShown)S.garlandShown={garland:true,hall_garland:true};S.garlandShown[id]=true;}
   sfx("chime");vibro(50);save();render();shopPanel(true);
   toast("Предмет куплен");trySeatQueue();},()=>shopPanel(true));}
 function buyCollar(slot){
@@ -2357,8 +2369,10 @@ function pantryItems(){
    sub:locked?"откроется на уровне "+r.lvl:can?"можно приготовить":missingHint(r)});});
  DECOR.forEach(d=>{
   const owned=!!S.decor[d.id];
+  const isGarland=d.id.includes("garland"),shown=isGarland&&garlandShown(d.id);
   items.push({cat:"decor",name:d.name,img:d.asset||d.id,cnt:null,have:owned,
-   sub:owned?(d.wreath?(S.wreath===d.id?"висит на стене":"куплен · повесить в магазине"):"уже стоит"):S.level<d.lvl?"откроется на уровне "+d.lvl:(d.scene==="hall"&&!S.hallUnlocked?"сначала открой второй зал":d.price+" монет в магазине")});});
+   garland:owned&&isGarland?d.id:null,garlandShown:shown,
+   sub:owned?(d.wreath?(S.wreath===d.id?"висит на стене":"куплен · повесить в магазине"):isGarland?(shown?"висит сейчас":"убрана"):"уже стоит"):S.level<d.lvl?"откроется на уровне "+d.lvl:(d.scene==="hall"&&!S.hallUnlocked?"сначала открой второй зал":d.price+" монет в магазине")});});
  ["houston","mozart"].forEach(id=>{
   const worn=!!(S.collars&&S.collars[id]);
   items.push({cat:"decor",name:"Ошейник: "+CAT_NAMES[id],img:"cat_collar",cnt:null,have:worn,
@@ -2381,7 +2395,7 @@ function pantryPanel(cat,keepScroll){if(!keepScroll){pendingPanelScroll=null;pan
    ${i.cnt!==null&&i.cnt>0?`<span class="cnt">×${i.cnt}</span>`:""}
    ${i.worn?'<span class="wornbadge">Надет</span>':""}
    ${i.have?'<span class="have">✓</span>':""}
-   <img src="${A[i.img]}" alt=""><b>${esc(i.name)}</b><small>${esc(i.sub)}</small></div>`).join("");
+   <img src="${A[i.img]}" alt=""><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.garland?`<button class="pantrybtn" onclick="toggleGarland('${i.garland}')">${i.garlandShown?"Убрать":"Добавить"}</button>`:""}</div>`).join("");
  openPanel(`<h2>Кладовая</h2><p class="sub">${pantryCat==="outfits"?"Наряды Насти · нажми на купленный, чтобы переодеть · куплено: "+OUTFITS.filter(o=>outfitOwned(o.id)).length+" из "+OUTFITS.length:"С галочкой есть: "+haveN+" из "+shown.length+" · урожай и семена одной карточкой"}</p>
   <input class="pantrysearch" id="pantry-q" placeholder="Найти: ромашка, мука, ваза…" value="${esc(pantryQuery)}"
    oninput="pantryQuery=this.value.trim().toLowerCase();pantryFilter()">
@@ -2786,7 +2800,7 @@ setInterval(()=>{
  const ph=dayPhase();
  if(ph!==wasPhase){dirty=true;
   if(ph==="morning")toast(S.calmMode?"Утро. Режим «Спокойно» всё ещё включён":"Утро! Кафе открыто, гости скоро придут");
-  if(ph==="evening")toast(S.decor.garland||S.decor.hall_garland?"Вечер. Гирлянды зажглись, заказы у камина вдвое дороже":"Вечер. Заказы у камина вдвое дороже");
+  if(ph==="evening")toast(garlandShown("garland")||garlandShown("hall_garland")?"Вечер. Гирлянды зажглись, заказы у камина вдвое дороже":"Вечер. Заказы у камина вдвое дороже");
   if(ph==="night")toast(S.calmMode?"Ночь. Тихо и спокойно":"Ночь. Редкие вечерние гости платят вдвое");}
  S.beds.forEach(b=>{if(!b.crop)return;
   b.moist=Math.max(0,(b.moist??.5)-dt/((b.growT||60)*0.55));
@@ -2943,6 +2957,9 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:68,title:"Гирлянду можно убрать",
+  added:["В кладовой у купленной гирлянды появилась кнопка «Убрать» и «Добавить»: фон кафе и зала меняется, выбор сохраняется"],
+  fixed:[]},
  {version:67,title:"Гирлянда, шарф и заколка",
   added:["Гирлянда теперь в самом фоне кафе и зала по ободу окна во все сезоны",
          "Заколку-ромашку и шарф можно носить по отдельности и вместе на всех нарядах, кроме «Кошечки»",
