@@ -41,9 +41,11 @@ out = {
     "version": int(sys.argv[3]),
     "game": "game.html",
     "sha256": sha("game.html"),
+    "size": (d / "game.html").stat().st_size,
     "menuVersion": int(sys.argv[4]),
     "menu": "menu.mp4",
     "menuSha256": sha("menu.mp4"),
+    "menuSize": (d / "menu.mp4").stat().st_size,
 }
 if sys.argv[5]:
     out["sourceTestVersion"] = int(sys.argv[5])
