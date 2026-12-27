@@ -532,7 +532,7 @@ const DECOR=[
  {id:"table_candles",name:"Вечерние свечи",price:450,lvl:27,scene:"cafe",x:43,y:90,w:8.5,cozy:2},
  {id:"shelf_detective",name:"Полка «Детективы»",price:500,lvl:34,scene:"hall",x:73.5,y:84,w:6,cozy:2},
  {id:"cat_house",name:"Домик-когтеточка",price:550,lvl:35,scene:"garden",x:63,y:98,w:7.5,cozy:2},
- {id:"shelf_poetry",name:"Полка «Поэзия»",price:600,lvl:41,scene:"cafe",x:66.5,y:78,w:5.4,cozy:2},
+ {id:"shelf_poetry",name:"Полка «Поэзия»",price:600,lvl:41,scene:"cafe",x:73.5,y:80,w:5.4,cozy:2},
  {id:"fountain",name:"Фонтанчик в саду",price:1500,lvl:42,scene:"garden",x:50.5,y:98.5,w:7,cozy:3},
  {id:"grand_piano",name:"Рояль в зале",price:2200,lvl:44,scene:"hall",x:56,y:97.5,w:13,cozy:3},
  {id:"gazebo",name:"Беседка в саду",price:2600,lvl:45,scene:"garden",x:14,y:57,w:12,cozy:3},
@@ -1367,7 +1367,7 @@ function renderCafe(sceneName){
    el.dataset.decor=d.id;}});
  {const gifted=S.booksGifted||0,n=isHall?2:1,st=giftShelfState(n);
   const key="gift_shelf"+n+"_"+String(st).padStart(2,"0");
-  if(A[key]){const el=ent("decor",key,isHall?66.5:63.5,isHall?48:42,isHall?8:7,118,
+  if(A[key]){const el=ent("decor",key,isHall?81.5:67,isHall?85:81,isHall?9:8,isHall?165:160,
     ()=>toast("Книги посетителей: "+gifted+". Полка "+n+" заполнена на "+st+" из 15",3400));
    el.dataset.giftshelf=String(n);el.dataset.giftstate=String(st);}}
  const myTables=isHall?S.hallTables:S.tables, myPos=isHall?HALL_TABLE_POS:TABLE_POS;
@@ -2970,6 +2970,9 @@ requestAnimationFrame(moveLoop);
    version — номер версии, title — коротко о главном,
    added — что добавили, fixed — какие проблемы исправили. */
 const CHANGELOG=[
+ {version:71,title:"Полки стоят на полу",
+  added:[],
+  fixed:["Полки книг посетителей теперь стоят на полу: в кафе рядом с полками «Романы» и «Поэзия», в зале под окном рядом с «Детективами», столам и мискам не мешают"]},
  {version:70,title:"Полки книг посетителей",
   added:["Две отдельные полки для книг посетителей: в кафе и в зале, каждая заполняется в 15 состояний, сначала первая, потом вторая",
          "Когда обе полки полные, следующие книги гостей складываются в кладовую как «Книги от посетителей»"],
